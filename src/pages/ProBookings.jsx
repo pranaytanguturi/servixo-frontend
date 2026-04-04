@@ -17,6 +17,20 @@ const ProBookingsContent = () => {
 
   const updateStatus = (id, status) => {
     mockStorage.updateItem('bookings', id, { status });
+    
+    // Create earning record if completed
+    if (status === 'completed') {
+      const booking = mockStorage.getItemById('bookings', id);
+      mockStorage.addItem('earnings', {
+        proId: user?.id,
+        bookingId: id,
+        amount: booking?.amount || booking?.price || '$0.00',
+        date: new Date().toISOString().split('T')[0],
+        status: 'pending',
+        method: 'Platform Transfer'
+      });
+    }
+
     const allBookings = mockStorage.getAll('bookings');
     const proRequests = allBookings.filter(b => b.proId === user?.id || b.proName === user?.name);
     setRequests(proRequests);
@@ -44,7 +58,7 @@ const ProBookingsContent = () => {
           <tbody>
             {requests.map((request) => (
               <tr key={request.id} style={{ borderBottom: '1px solid rgba(255, 255, 255, 0.05)' }}>
-                <td style={{ padding: '20px', fontWeight: '600' }}>{request.user}</td>
+                <td style={{ padding: '20px', fontWeight: '600' }}>{request.userName}</td>
                 <td style={{ padding: '20px' }}>{request.service}</td>
                 <td style={{ padding: '20px' }}>{request.date} at {request.time}</td>
                 <td style={{ padding: '20px' }}>
@@ -53,7 +67,10 @@ const ProBookingsContent = () => {
                     borderRadius: '6px', 
                     fontSize: '0.75rem', 
                     fontWeight: '800',
-                    background: request.status === 'approved' ? 'var(--success)' : request.status === 'rejected' ? 'var(--error)' : 'rgba(255, 255, 255, 0.05)',
+                    background: 
+                      request.status === 'approved' ? 'var(--success)' : 
+                      request.status === 'rejected' || request.status === 'incomplete' ? 'var(--error)' : 
+                      'rgba(255, 255, 255, 0.05)',
                     color: request.status === 'pending' ? 'var(--text-dim)' : 'white'
                   }}>
                     {request.status.toUpperCase()}
@@ -67,10 +84,16 @@ const ProBookingsContent = () => {
                     </>
                   )}
                   {request.status === 'approved' && (
-                    <button className="btn" style={{ padding: '6px 12px', fontSize: '0.8rem', background: 'var(--success)', color: 'white' }} onClick={() => updateStatus(request.id, 'completed')}>Mark Completed</button>
+                    <>
+                      <button className="btn" style={{ padding: '6px 12px', fontSize: '0.8rem', background: 'var(--success)', color: 'white' }} onClick={() => updateStatus(request.id, 'completed')}>Mark Completed</button>
+                      <button className="btn" style={{ padding: '6px 12px', fontSize: '0.8rem', background: 'var(--error)', color: 'white' }} onClick={() => updateStatus(request.id, 'incomplete')}>Mark Incomplete</button>
+                    </>
                   )}
                   {request.status === 'completed' && (
                     <span style={{ color: 'var(--success)', fontSize: '0.9rem', fontWeight: '700' }}>Completed ✓</span>
+                  )}
+                  {request.status === 'incomplete' && (
+                    <span style={{ color: 'var(--error)', fontSize: '0.9rem', fontWeight: '700' }}>Incomplete ✗</span>
                   )}
                 </td>
               </tr>

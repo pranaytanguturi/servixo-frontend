@@ -10,7 +10,8 @@ const Sidebar = () => {
     { name: 'Dashboard', path: '/dashboard' },
     { name: 'Services', path: '/services' },
     { name: 'Bookings', path: '/bookings' },
-    { name: 'Feedback', path: '/feedback' }
+    { name: 'Feedback', path: '/feedback' },
+    { name: 'Raise Ticket', path: '/raise-ticket' }
   ];
 
   const adminLinks = [
@@ -25,13 +26,13 @@ const Sidebar = () => {
     { name: 'Dashboard', path: '/pro-dashboard' },
     { name: 'Services', path: '/pro-services' },
     { name: 'Bookings', path: '/pro-bookings' },
-    { name: 'Messages', path: '/messages' },
     { name: 'Earnings', path: '/earnings' }
   ];
 
   const supportLinks = [
     { name: 'Dashboard', path: '/support-dashboard' },
     { name: 'Tickets', path: '/tickets' },
+    { name: 'Customer Feedback', path: '/support-feedback' },
     { name: 'Chat', path: '/support-chat' },
     { name: 'Analytics', path: '/support-analytics' },
     { name: 'Knowledge Base', path: '/kb' }

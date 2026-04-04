@@ -11,11 +11,15 @@ const EarningsContent = () => {
 
   useEffect(() => {
     const allEarnings = mockStorage.getAll('earnings').filter(e => e.proId === user?.id);
-    const bookings = mockStorage.getAll('bookings').filter(b => b.professional === user?.name && b.status === 'completed');
     
-    const calculatedBalance = bookings.reduce((acc, curr) => acc + parseFloat(curr.price.replace('$', '')), 0) + 1420;
-    setTotalBalance(calculatedBalance);
-    setPayouts(allEarnings);
+    // Sum up all earning amounts
+    const balance = allEarnings.reduce((acc, curr) => {
+      const amt = (curr.amount || curr.price || '$0').replace('$', '');
+      return acc + parseFloat(amt);
+    }, 0);
+
+    setTotalBalance(balance);
+    setPayouts(allEarnings.reverse()); // Show latest payouts first
   }, [user]);
 
 

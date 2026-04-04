@@ -1,16 +1,32 @@
 .layout-container {
   display: flex;
   min-height: 100vh;
-  background-color: var(--bg-dark);
+  background-color: var(--bg-alt);
 }
 
 /* Main Content Area */
 .main-content {
   flex: 1;
-  margin-left: 260px;
+  margin-left: 250px;
   margin-top: 70px;
   padding: 40px;
   transition: var(--transition);
+}
+
+.search-bar {
+  display: flex;
+  gap: 15px;
+  background: white;
+  padding: 12px 25px;
+  border-radius: 12px;
+  border: 1px solid #d1d5db;
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+}
+
+.search-bar:focus-within {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px var(--primary-glow);
 }
 
 /* Dashboard Cards */
@@ -23,24 +39,27 @@
 
 .stat-card {
   padding: 30px;
-  border-radius: 20px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
   transition: var(--transition);
+  box-shadow: var(--shadow);
 }
 
 .stat-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
 }
 
 .stat-card h3 {
   color: var(--text-dim);
-  font-size: 0.9rem;
-  font-weight: 600;
+  font-size: 0.85rem;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: 0.5px;
 }
 
 .stat-card .value {
@@ -52,13 +71,14 @@
 .chart-container {
   height: 300px;
   width: 100%;
-  background: rgba(255, 255, 255, 0.02);
-  border-radius: 15px;
+  background: white;
+  border-radius: 12px;
   display: flex;
   align-items: flex-end;
-  gap: 10px;
-  padding: 20px;
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  gap: 12px;
+  padding: 25px;
+  border: 1px solid #e2e8f0;
+  box-shadow: var(--shadow);
 }
 
 .chart-bar {

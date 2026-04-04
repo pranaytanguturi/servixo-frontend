@@ -14,9 +14,11 @@ const BookingFormContent = () => {
   const [bookingData, setBookingData] = useState({
     date: '',
     time: '',
+    period: 'AM',
     address: '',
     description: '',
-    paymentMethod: 'card'
+    paymentMethod: 'card',
+    upiId: ''
   });
 
   const service = location.state?.service;
@@ -54,7 +56,7 @@ const BookingFormContent = () => {
       proName: service.proName,
       service: service.name,
       date: bookingData.date,
-      time: bookingData.time,
+      time: `${bookingData.time} ${bookingData.period}`,
       address: bookingData.address,
       description: bookingData.description,
       amount: `$${totalPrice}.00`,
@@ -89,7 +91,41 @@ const BookingFormContent = () => {
               </div>
               <div className="form-group">
                 <label>Arrival Time</label>
-                <input type="time" name="time" required onChange={handleChange} value={bookingData.time} />
+                <div style={{ display: 'flex', gap: '10px' }}>
+                  <input type="time" name="time" required onChange={handleChange} value={bookingData.time} style={{ flex: 2 }} />
+                  <div style={{ display: 'flex', background: 'rgba(255,255,255,0.05)', borderRadius: '12px', padding: '4px', flex: 1 }}>
+                    <button 
+                      type="button" 
+                      onClick={() => setBookingData({ ...bookingData, period: 'AM' })}
+                      style={{ 
+                        flex: 1, 
+                        border: 'none', 
+                        borderRadius: '8px', 
+                        fontSize: '0.8rem',
+                        fontWeight: '700',
+                        cursor: 'pointer',
+                        background: bookingData.period === 'AM' ? 'var(--primary)' : 'transparent',
+                        color: bookingData.period === 'AM' ? 'white' : 'var(--text-dim)',
+                        transition: 'all 0.3s ease'
+                      }}
+                    >AM</button>
+                    <button 
+                      type="button" 
+                      onClick={() => setBookingData({ ...bookingData, period: 'PM' })}
+                      style={{ 
+                        flex: 1, 
+                        border: 'none', 
+                        borderRadius: '8px', 
+                        fontSize: '0.8rem',
+                        fontWeight: '700',
+                        cursor: 'pointer',
+                        background: bookingData.period === 'PM' ? 'var(--primary)' : 'transparent',
+                        color: bookingData.period === 'PM' ? 'white' : 'var(--text-dim)',
+                        transition: 'all 0.3s ease'
+                      }}
+                    >PM</button>
+                  </div>
+                </div>
               </div>
             </div>
             <div className="form-group">
@@ -118,13 +154,14 @@ const BookingFormContent = () => {
                 <option value="card">Credit/Debit Card</option>
                 <option value="upi">UPI / Instant Pay</option>
                 <option value="netbanking">Net Banking</option>
+                <option value="cod">Cash on Delivery (COD)</option>
               </select>
             </div>
             {bookingData.paymentMethod === 'card' && (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
                 <div className="form-group">
                   <label>Cardholder Name</label>
-                  <input type="text" placeholder="John Doe" />
+                  <input type="text" placeholder="Enter Your Name" />
                 </div>
                 <div className="form-group">
                   <label>Card Number</label>
@@ -142,9 +179,63 @@ const BookingFormContent = () => {
                 </div>
               </div>
             )}
+
+            {bookingData.paymentMethod === 'upi' && (
+              <div className="form-group" style={{ marginTop: '20px', animation: 'fadeIn 0.3s ease' }}>
+                <label>Enter UPI ID (VPA)</label>
+                <div style={{ position: 'relative' }}>
+                  <input 
+                    type="text" 
+                    name="upiId" 
+                    placeholder="e.g. yourname@upi" 
+                    required 
+                    onChange={handleChange} 
+                    value={bookingData.upiId} 
+                    style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.1)' }}
+                  />
+                  <div style={{ 
+                    position: 'absolute', 
+                    right: '15px', 
+                    top: '50%', 
+                    transform: 'translateY(-50%)', 
+                    color: '#00e676', 
+                    fontWeight: '800', 
+                    fontSize: '0.75rem',
+                    background: 'rgba(0,230,118,0.1)',
+                    padding: '4px 8px',
+                    borderRadius: '6px',
+                    pointerEvents: 'none'
+                  }}>VERIFIED</div>
+                </div>
+                <p style={{ fontSize: '0.85rem', color: 'var(--text-dim)', marginTop: '12px', lineHeight: '1.4' }}>
+                  Supported apps: PhonePe, GPay, Paytm, Amazon Pay, etc.
+                </p>
+              </div>
+            )}
+
+            {bookingData.paymentMethod === 'cod' && (
+              <div style={{ 
+                marginTop: '20px', 
+                padding: '24px', 
+                background: 'rgba(255,193,7,0.05)', 
+                borderRadius: '16px', 
+                border: '1px solid rgba(255,193,7,0.15)',
+                animation: 'fadeIn 0.3s ease'
+              }}>
+                <div style={{ display: 'flex', gap: '18px', alignItems: 'flex-start' }}>
+                  <div style={{ fontSize: '2rem' }}>💵</div>
+                  <div>
+                    <h4 style={{ margin: '0 0 8px', color: '#ffc107', fontWeight: '800' }}>Cash on Delivery (COD)</h4>
+                    <p style={{ margin: 0, fontSize: '0.95rem', color: 'var(--text-dim)', lineHeight: '1.6' }}>
+                      Please keep <strong>${parseFloat(service.price.replace('$', '')) + 5}.00</strong> ready in cash. Payment will be collected by the professional upon service completion.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            )}
             <div style={{ display: 'flex', gap: '15px', marginTop: '10px' }}>
               <button type="button" className="btn" style={{ background: 'rgba(255,255,255,0.05)', flex: 1 }} onClick={prevStep}>Back</button>
-              <button type="button" className="btn btn-primary" style={{ flex: 2 }} onClick={nextStep}>Review Summary</button>
+              <button type="button" className="btn btn-primary" style={{ flex: 2 }} onClick={nextStep}>Confirm Details</button>
             </div>
           </form>
         )}
@@ -167,7 +258,9 @@ const BookingFormContent = () => {
             </div>
             <div style={{ display: 'flex', gap: '15px', marginTop: '10px' }}>
               <button type="button" className="btn" style={{ background: 'rgba(255,255,255,0.05)', flex: 1 }} onClick={prevStep}>Edit Details</button>
-              <button type="button" className="btn btn-primary" style={{ flex: 2 }} onClick={handleSubmit}>Pay & Confirm Booking</button>
+              <button type="button" className="btn btn-primary" style={{ flex: 2 }} onClick={handleSubmit}>
+                {bookingData.paymentMethod === 'cod' ? 'Confirm Booking' : 'Pay & Confirm Booking'}
+              </button>
             </div>
           </div>
         )}
@@ -177,7 +270,7 @@ const BookingFormContent = () => {
             <div style={{ fontSize: '5rem', marginBottom: '30px', animation: 'fadeIn 0.5s ease-out' }}>✨</div>
             <h3 style={{ fontSize: '1.8rem', marginBottom: '15px' }}>Booking Confirmed!</h3>
             <p style={{ color: 'var(--text-dim)', marginBottom: '30px', lineHeight: '1.6' }}>
-              A notification has been sent to <strong>{service.proName}</strong>. They will arrive on <strong>{bookingData.date}</strong> at <strong>{bookingData.time}</strong>.
+              A notification has been sent to <strong>{service.proName}</strong>. They will arrive on <strong>{bookingData.date}</strong> at <strong>{bookingData.time} {bookingData.period}</strong>.
             </p>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
               <button className="btn btn-primary" onClick={() => navigate('/bookings')}>Go to My Bookings</button>

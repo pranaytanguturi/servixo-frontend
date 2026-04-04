@@ -22,6 +22,9 @@ const ServiceSearchContent = () => {
     if (location.state?.category) {
       setSelectedCategory(location.state.category);
     }
+    if (location.state?.searchTerm) {
+      setSearchTerm(location.state.searchTerm);
+    }
   }, [location]);
 
   const filteredServices = services.filter(service => {
@@ -46,6 +49,7 @@ const ServiceSearchContent = () => {
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
           />
+          <button className="btn btn-primary" style={{ padding: '8px 20px', fontSize: '0.9rem' }}>Search</button>
         </div>
         <div className="filter-group">
           {categories.map(cat => (

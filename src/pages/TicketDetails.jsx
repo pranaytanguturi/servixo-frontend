@@ -11,10 +11,28 @@ const TicketDetailsContent = () => {
   const [status, setStatus] = useState(ticket?.status || 'open');
   const [priority, setPriority] = useState(ticket?.priority || 'high');
   const [showToast, setShowToast] = useState(false);
+  const [responseText, setResponseText] = useState('');
+  const [messages, setMessages] = useState(ticket?.messages || []);
 
   const handleUpdate = () => {
     mockStorage.updateItem('tickets', ticket.id, { status, priority });
     setShowToast(true);
+  };
+
+  const handleSendResponse = () => {
+    if (!responseText.trim()) return;
+    
+    const newMessage = {
+      sender: 'Support Staff',
+      role: 'support',
+      content: responseText,
+      date: new Date().toISOString()
+    };
+    
+    const updatedMessages = [...messages, newMessage];
+    setMessages(updatedMessages);
+    mockStorage.updateItem('tickets', ticket.id, { messages: updatedMessages });
+    setResponseText('');
   };
 
 
@@ -34,21 +52,48 @@ const TicketDetailsContent = () => {
         {/* Conversation */}
         <div className="glass" style={{ padding: '30px', borderRadius: '24px', display: 'flex', flexDirection: 'column', gap: '20px' }}>
           <h3>Message History</h3>
-          <div style={{ padding: '20px', background: 'rgba(255, 255, 255, 0.03)', borderRadius: '15px' }}>
-            <div style={{ fontWeight: '700', marginBottom: '5px' }}>John Doe <span style={{ fontWeight: 'normal', color: 'var(--text-dim)', fontSize: '0.8rem' }}>• 2 hours ago</span></div>
-            <p>I tried to pay for the plumbing service twice but both times it said "Payment failed". However, my bank account shows the amount was deducted twice. Please help!</p>
-          </div>
-          <div style={{ padding: '20px', background: 'var(--primary-glow)', borderRadius: '15px', alignSelf: 'flex-end', maxWidth: '80%' }}>
-            <div style={{ fontWeight: '700', marginBottom: '5px' }}>System Bot <span style={{ fontWeight: 'normal', color: 'var(--text-dim)', fontSize: '0.8rem' }}>• 1 hour ago</span></div>
-            <p>Ticket created and assigned to support team. We will review your transaction logs shortly.</p>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '15px', maxHeight: '400px', overflowY: 'auto', paddingRight: '10px' }}>
+            {messages.length > 0 ? messages.map((msg, i) => (
+              <div 
+                key={i} 
+                style={{ 
+                  padding: '15px', 
+                  background: msg.role === 'support' ? 'var(--primary-glow)' : 'rgba(0, 0, 0, 0.03)', 
+                  borderRadius: '15px',
+                  alignSelf: msg.role === 'support' ? 'flex-end' : 'flex-start',
+                  maxWidth: '85%',
+                  border: msg.role === 'support' ? '1px solid var(--primary)' : '1px solid #e2e8f0'
+                }}
+              >
+                <div style={{ fontWeight: '700', marginBottom: '5px', fontSize: '0.9rem' }}>
+                  {msg.sender} <span style={{ fontWeight: 'normal', color: 'var(--text-dim)', fontSize: '0.75rem' }}>• {new Date(msg.date).toLocaleString([], { hour: '2-digit', minute: '2-digit' })}</span>
+                </div>
+                <p style={{ margin: '0', fontSize: '0.95rem', lineHeight: '1.4' }}>{msg.content}</p>
+              </div>
+            )) : (
+              <div style={{ textAlign: 'center', padding: '20px', color: 'var(--text-dim)' }}>
+                No messages yet.
+              </div>
+            )}
           </div>
 
-          <div style={{ marginTop: '20px' }}>
+          <div style={{ marginTop: '20px', borderTop: '1px solid #f1f5f9', paddingTop: '20px' }}>
             <textarea 
               placeholder="Type your response to the user..."
-              style={{ background: 'rgba(255, 255, 255, 0.05)', border: '1px solid rgba(255, 255, 255, 0.1)', borderRadius: '12px', padding: '15px', color: 'white', minHeight: '150px', width: '100%' }}
+              style={{ 
+                background: 'white', 
+                border: 'var(--border)', 
+                borderRadius: '12px', 
+                padding: '15px', 
+                color: 'var(--text-main)', 
+                minHeight: '120px', 
+                width: '100%',
+                fontSize: '0.95rem'
+              }}
+              value={responseText}
+              onChange={(e) => setResponseText(e.target.value)}
             />
-            <button className="btn btn-primary" style={{ marginTop: '10px' }}>Send Response</button>
+            <button className="btn btn-primary" style={{ marginTop: '10px', width: '100%' }} onClick={handleSendResponse}>Send Response</button>
           </div>
         </div>
 

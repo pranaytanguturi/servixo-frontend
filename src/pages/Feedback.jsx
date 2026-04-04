@@ -42,7 +42,7 @@ const FeedbackContent = () => {
                     style={{ 
                       fontSize: '2.5rem', 
                       cursor: 'pointer', 
-                      color: star <= rating ? '#FFD700' : 'rgba(255, 255, 255, 0.1)'
+                      color: star <= rating ? '#FFD700' : 'rgba(0, 0, 0, 0.1)'
                     }}
                     onClick={() => setRating(star)}
                   >
@@ -57,11 +57,11 @@ const FeedbackContent = () => {
               <textarea 
                 placeholder="Share your experience with the professional..."
                 style={{ 
-                  background: 'rgba(255, 255, 255, 0.05)', 
-                  border: '1px solid rgba(255, 255, 255, 0.1)', 
+                  background: 'white', 
+                  border: 'var(--border)', 
                   borderRadius: '12px', 
                   padding: '15px', 
-                  color: 'white', 
+                  color: 'var(--text-main)', 
                   minHeight: '150px' 
                 }}
                 value={comment}

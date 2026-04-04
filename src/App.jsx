@@ -11,6 +11,7 @@ import ManageUsers from './pages/ManageUsers';
 import ManageServices from './pages/ManageServices';
 import Revenue from './pages/Revenue';
 import SystemSettings from './pages/SystemSettings';
+import ManageBookings from './pages/ManageBookings';
 import ProProfile from './pages/ProProfile';
 import ProServices from './pages/ProServices';
 import ProBookings from './pages/ProBookings';
@@ -21,6 +22,8 @@ import TicketDetails from './pages/TicketDetails';
 import SupportChat from './pages/SupportChat';
 import Analytics from './pages/Analytics';
 import KnowledgeBase from './pages/KnowledgeBase';
+import SupportFeedback from './pages/SupportFeedback';
+import RaiseTicket from './pages/RaiseTicket';
 import RoleBasedRoute from './components/RoleBasedRoute';
 import { 
   UserDashboard, 
@@ -46,6 +49,7 @@ function App() {
         <Route path="/booking" element={<BookingForm />} />
         <Route path="/bookings" element={<Bookings />} />
         <Route path="/feedback" element={<Feedback />} />
+        <Route path="/raise-ticket" element={<RaiseTicket />} />
         <Route path="/profile" element={<Profile />} />
       </Route>
 
@@ -54,6 +58,7 @@ function App() {
         <Route path="/admin-dashboard" element={<AdminDashboard />} />
         <Route path="/manage-users" element={<ManageUsers />} />
         <Route path="/manage-services" element={<ManageServices />} />
+        <Route path="/manage-bookings" element={<ManageBookings />} />
         <Route path="/revenue" element={<Revenue />} />
         <Route path="/settings" element={<SystemSettings />} />
       </Route>
@@ -74,6 +79,7 @@ function App() {
         <Route path="/tickets" element={<Tickets />} />
         <Route path="/ticket-details" element={<TicketDetails />} />
         <Route path="/support-chat" element={<SupportChat />} />
+        <Route path="/support-feedback" element={<SupportFeedback />} />
         <Route path="/support-analytics" element={<Analytics />} />
         <Route path="/kb" element={<KnowledgeBase />} />
       </Route>

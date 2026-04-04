@@ -1,152 +1,140 @@
-/* Login & Signup styles - Modern Dark Theme */
-.auth-page {
+.login-container {
   min-height: 100vh;
   display: flex;
   justify-content: center;
   align-items: center;
-  position: relative;
-  overflow: hidden;
-  background: radial-gradient(circle at 10% 20%, var(--bg-dark) 0%, #020617 100%);
+  background-color: var(--bg-alt);
+  padding: 20px;
 }
 
-.auth-page::before {
-  content: '';
-  position: absolute;
-  width: 60vw;
-  height: 60vw;
-  background: var(--primary-glow);
-  filter: blur(120px);
-  top: -30vh;
-  right: -20vw;
-  border-radius: 50%;
-  z-index: 1;
-}
-
-.auth-page::after {
-  content: '';
-  position: absolute;
-  width: 50vw;
-  height: 50vw;
-  background: hsla(280, 100%, 70%, 0.08);
-  filter: blur(100px);
-  bottom: -20vh;
-  left: -10vw;
-  border-radius: 50%;
-  z-index: 1;
-}
-
-.auth-container {
+.login-card {
   width: 100%;
-  max-width: 480px;
-  padding: 50px;
-  background: var(--bg-card);
-  border: var(--border);
-  border-radius: 32px;
-  position: relative;
-  z-index: 10;
-  display: flex;
-  flex-direction: column;
-  gap: 25px;
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  max-width: 440px;
+  background: white;
+  padding: 40px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  box-shadow: var(--shadow-lg);
+  animation: fadeIn 0.4s ease-out;
 }
 
-.auth-header {
+.login-header {
   text-align: center;
-  margin-bottom: 20px;
+  margin-bottom: 30px;
 }
 
-.logo-text {
-  font-size: 3rem;
-  font-weight: 900;
-  letter-spacing: -3px;
-  background: linear-gradient(135deg, #fff 0%, var(--primary) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  margin-bottom: 10px;
+.login-header h2 {
+  font-size: 1.8rem;
+  margin-bottom: 8px;
+  color: var(--text-main);
 }
 
-.auth-header p {
+.login-header p {
   color: var(--text-dim);
-  font-weight: 500;
-  font-size: 1rem;
+  font-size: 0.95rem;
 }
 
 .auth-form {
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  gap: 20px;
 }
 
 .input-group {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 
 .input-group label {
-  font-weight: 700;
+  font-weight: 600;
   font-size: 0.9rem;
-  color: var(--text-dim);
-  margin-left: 4px;
+  color: var(--text-main);
 }
 
 .input-group input, .input-group select {
-  padding: 16px 20px;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 16px;
-  color: var(--text-main);
-  font-size: 1rem;
+  padding: 12px 16px;
+  background: white;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  color: #111827;
+  font-size: 0.95rem;
   outline: none;
   transition: var(--transition);
 }
 
 .input-group input:focus, .input-group select:focus {
   border-color: var(--primary);
-  background: rgba(255, 255, 255, 0.05);
   box-shadow: 0 0 0 4px var(--primary-glow);
 }
 
 .role-switcher {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
-  gap: 10px;
-  margin-top: 5px;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 10px;
 }
 
 .role-btn {
-  padding: 12px;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 10px;
+  border-radius: 10px;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
   color: var(--text-dim);
   cursor: pointer;
   transition: var(--transition);
   font-weight: 600;
+  font-size: 0.9rem;
 }
 
 .role-btn.active {
   background: var(--primary);
   border-color: var(--primary);
   color: white;
-  box-shadow: 0 4px 12px var(--primary-glow);
 }
 
 .auth-footer {
   text-align: center;
-  margin-top: 10px;
-  font-size: 0.95rem;
+  margin-top: 20px;
+  font-size: 0.9rem;
   color: var(--text-dim);
 }
 
-.auth-footer a {
+.auth-footer a, .auth-footer span {
   color: var(--primary);
   text-decoration: none;
   font-weight: 700;
   margin-left: 5px;
+  cursor: pointer;
 }
 
-.auth-footer a:hover {
+.auth-footer a:hover, .auth-footer span:hover {
   text-decoration: underline;
+}
+
+/* Original auth-page classes mapping to updated design */
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--bg-alt);
+}
+
+.auth-container {
+  width: 100%;
+  max-width: 440px;
+  background: white;
+  padding: 40px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  box-shadow: var(--shadow-lg);
+}
+
+.logo-text {
+  font-size: 2.2rem;
+  font-weight: 900;
+  color: var(--primary);
+  margin-bottom: 10px;
+  display: block;
 }

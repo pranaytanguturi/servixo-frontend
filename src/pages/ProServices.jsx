@@ -10,7 +10,7 @@ const ProServicesContent = () => {
   const [services, setServices] = useState([]);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingService, setEditingService] = useState(null);
-  const [formData, setFormData] = useState({ name: '', category: '', price: '' });
+  const [formData, setFormData] = useState({ name: '', category: '', proName: '', price: '' });
 
   useEffect(() => {
     const allServices = mockStorage.getAll('services');
@@ -21,10 +21,15 @@ const ProServicesContent = () => {
   const handleOpenModal = (service = null) => {
     if (service) {
       setEditingService(service);
-      setFormData({ name: service.name, category: service.category, price: service.price.replace('$', '') });
+      setFormData({ 
+        name: service.name, 
+        category: service.category, 
+        proName: service.proName || '', 
+        price: service.price.replace('$', '') 
+      });
     } else {
       setEditingService(null);
-      setFormData({ name: '', category: '', price: '' });
+      setFormData({ name: '', category: '', proName: user?.name || '', price: '' });
     }
     setIsModalOpen(true);
   };
@@ -38,7 +43,6 @@ const ProServicesContent = () => {
         ...formData, 
         price: `$${formData.price}`, 
         proId: user?.id,
-        proName: user?.name, 
         status: 'pending' 
       });
     }
@@ -67,6 +71,7 @@ const ProServicesContent = () => {
           <thead style={{ background: 'rgba(255, 255, 255, 0.03)', color: 'var(--text-dim)', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '1px' }}>
             <tr>
               <th style={{ padding: '20px' }}>Service Name</th>
+              <th style={{ padding: '20px' }}>Servicer Name</th>
               <th style={{ padding: '20px' }}>Category</th>
               <th style={{ padding: '20px' }}>Price</th>
               <th style={{ padding: '20px' }}>Status</th>
@@ -77,8 +82,9 @@ const ProServicesContent = () => {
             {services.map((service) => (
               <tr key={service.id} style={{ borderBottom: '1px solid rgba(255, 255, 255, 0.05)' }}>
                 <td style={{ padding: '20px', fontWeight: '600', color: 'var(--text-main)' }}>{service.name}</td>
+                <td style={{ padding: '20px', color: 'var(--text-dim)' }}>{service.proName}</td>
                 <td style={{ padding: '20px', color: 'var(--text-dim)' }}>{service.category}</td>
-                <td style={{ padding: '20px', fontWeight: '800', color: 'var(--primary)' }}>${service.price}</td>
+                <td style={{ padding: '20px', fontWeight: '800', color: 'var(--primary)' }}>{service.price}</td>
                 <td style={{ padding: '20px' }}>
                   <span style={{ 
                     padding: '6px 12px', 
@@ -113,6 +119,16 @@ const ProServicesContent = () => {
                   value={formData.name} 
                   onChange={(e) => setFormData({...formData, name: e.target.value})} 
                   placeholder="e.g. Standard House Cleaning"
+                  required 
+                />
+              </div>
+              <div className="form-group">
+                <label>Servicer Name</label>
+                <input 
+                  type="text" 
+                  value={formData.proName} 
+                  onChange={(e) => setFormData({...formData, proName: e.target.value})} 
+                  placeholder="e.g. John Doe"
                   required 
                 />
               </div>

@@ -71,7 +71,7 @@ const Signup = () => {
             <input 
               type="text" 
               name="name"
-              placeholder="John Doe" 
+              placeholder="Enter Your Name" 
               value={formData.name}
               onChange={handleChange}
               required
@@ -134,7 +134,7 @@ const Signup = () => {
         </form>
 
         <div className="auth-footer">
-          Already have an account? <Link to="/login">Sign In</Link>
+          Already have an account? <span onClick={() => navigate('/login')}>Sign In</span>
         </div>
       </div>
     </div>

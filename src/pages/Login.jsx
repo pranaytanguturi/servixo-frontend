@@ -92,7 +92,7 @@ const Login = () => {
                   className={`role-btn ${role === r ? 'active' : ''}`}
                   onClick={() => setRole(r)}
                 >
-                  {r === 'support' ? 'Support Portal' : r === 'admin' ? 'Admin Portal' : r.charAt(0).toUpperCase() + r.slice(1)}
+                  {r === 'support' ? 'Support' : r === 'admin' ? 'Admin' : r.charAt(0).toUpperCase() + r.slice(1)}
                 </button>
               ))}
             </div>
@@ -102,7 +102,7 @@ const Login = () => {
         </form>
 
         <div className="auth-footer">
-          Don't have an account? <Link to="/signup">Create account</Link>
+          Don't have an account? <span onClick={() => navigate('/signup')}>Create account</span>
         </div>
       </div>
     </div>

@@ -53,19 +53,19 @@ const BookingsContent = () => {
                       borderRadius: '6px', 
                       fontSize: '0.8rem', 
                       fontWeight: '700',
-                      background: (booking.status === 'upcoming' || booking.status === 'approved') ? 'var(--success)' : 
+                      background: (booking.status === 'upcoming' || booking.status === 'approved' || booking.status === 'completed') ? 'var(--success)' : 
                                   booking.status === 'pending' ? 'var(--primary-glow)' : 
                                   'rgba(255, 0, 0, 0.1)',
-                      color: (booking.status === 'upcoming' || booking.status === 'approved') ? 'white' : 
+                      color: (booking.status === 'upcoming' || booking.status === 'approved' || booking.status === 'completed') ? 'white' : 
                              booking.status === 'pending' ? 'var(--primary)' : 
                              'var(--error)'
                     }}>
-                      {booking.status.toUpperCase()}
+                      {booking.status === 'approved' ? 'CONFIRMED' : booking.status.toUpperCase()}
                     </span>
                   </td>
                   <td style={{ padding: '20px', display: 'flex', gap: '10px' }}>
                     <button className="btn" style={{ padding: '8px 12px', fontSize: '0.8rem', background: 'rgba(255, 255, 255, 0.05)' }}>View</button>
-                    {booking.status === 'upcoming' && (
+                    {(booking.status === 'upcoming' || booking.status === 'pending' || booking.status === 'approved') && (
                       <button className="btn" style={{ padding: '8px 12px', fontSize: '0.8rem', background: 'rgba(255, 0, 0, 0.1)', color: 'var(--error)' }} onClick={() => handleCancel(booking.id)}>Cancel</button>
                     )}
                   </td>

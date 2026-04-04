@@ -10,6 +10,7 @@ const UserDashboardContent = () => {
   const { user } = useAuth();
   const [stats, setStats] = useState([]);
   const [recentBookings, setRecentBookings] = useState([]);
+  const [dashSearch, setDashSearch] = useState('');
 
   useEffect(() => {
     const allBookings = mockStorage.getAll('bookings').filter(b => b.userId === user?.id);
@@ -38,6 +39,24 @@ const UserDashboardContent = () => {
         <p>Welcome back, {user?.name}! Here's what's happening with your services.</p>
       </div>
 
+      <div className="search-bar" style={{ marginBottom: '30px', display: 'flex', alignItems: 'center' }}>
+        <input 
+          type="text" 
+          placeholder="Search for services, skills, or professionals..." 
+          value={dashSearch}
+          onChange={(e) => setDashSearch(e.target.value)}
+          onKeyDown={(e) => e.key === 'Enter' && navigate('/services', { state: { searchTerm: dashSearch } })}
+          style={{ flex: 1, border: 'none', outline: 'none', background: 'transparent', fontSize: '1rem' }}
+        />
+        <button 
+          className="btn btn-primary" 
+          style={{ padding: '8px 25px', borderRadius: '10px' }}
+          onClick={() => navigate('/services', { state: { searchTerm: dashSearch } })}
+        >
+          Search
+        </button>
+      </div>
+
       <div className="stats-grid">
         {stats.map((stat, index) => (
           <div 
@@ -51,10 +70,10 @@ const UserDashboardContent = () => {
         ))}
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '30px', marginBottom: '30px' }}>
+      <div style={{ marginBottom: '30px' }}>
         <div className="profile-card">
           <h3><span className="icon">🚀</span> Quick Book Service</h3>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '15px', marginTop: '10px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '15px', marginTop: '10px' }}>
             {featuredServices.map((service, i) => (
               <div 
                 key={i} 
@@ -77,15 +96,6 @@ const UserDashboardContent = () => {
             ))}
           </div>
         </div>
-
-        <div className="profile-card" style={{ background: 'linear-gradient(135deg, var(--bg-card) 0%, rgba(59, 130, 246, 0.1) 100%)' }}>
-          <h3><span className="icon">🎁</span> Exclusive Offers</h3>
-          <div style={{ marginTop: '20px', padding: '25px', borderRadius: '20px', background: 'var(--primary)', boxShadow: '0 10px 30px var(--primary-glow)' }}>
-            <h4 style={{ color: 'white', marginBottom: '5px', fontSize: '1.4rem' }}>20% OFF</h4>
-            <p style={{ fontSize: '0.9rem', color: 'rgba(255,255,255,0.8)' }}>On your next house cleaning service with code <strong>CLEAN20</strong>.</p>
-            <button className="btn" style={{ background: 'white', color: 'var(--primary)', marginTop: '15px', width: '100%' }}>Claim Offer</button>
-          </div>
-        </div>
       </div>
 
       <div className="profile-card">
@@ -106,7 +116,13 @@ const UserDashboardContent = () => {
                 </div>
               </div>
               <div style={{ textAlign: 'right' }}>
-                <div style={{ fontSize: '0.8rem', fontWeight: '800', color: (book.status === 'upcoming' || book.status === 'pending') ? 'var(--primary)' : 'var(--success)' }}>{book.status.toUpperCase()}</div>
+                <div style={{ 
+                  fontSize: '0.8rem', 
+                  fontWeight: '800', 
+                  color: (book.status === 'upcoming' || book.status === 'approved' || book.status === 'completed') ? 'var(--success)' : (book.status === 'pending' ? 'var(--primary)' : 'var(--error)') 
+                }}>
+                  {book.status === 'approved' ? 'CONFIRMED' : book.status.toUpperCase()}
+                </div>
                 <div style={{ fontSize: '0.7rem', color: 'var(--text-dim)' }}>{book.date}</div>
               </div>
             </div>
@@ -126,6 +142,7 @@ export const UserDashboard = () => (
 );
 
 const AdminDashboardContent = () => {
+  const navigate = useNavigate();
   const [stats, setStats] = useState([]);
   const [recentUsers, setRecentUsers] = useState([]);
 
@@ -141,11 +158,11 @@ const AdminDashboardContent = () => {
     }, 0);
 
     setStats([
-      { title: 'Total Users', value: users.length, color: 'var(--primary)' },
-      { title: 'Professionals', value: pros.length, color: 'var(--accent)' },
-      { title: 'Services List', value: services.length, color: 'var(--success)' },
-      { title: 'Total Bookings', value: bookings.length, color: 'var(--primary-glow)' },
-      { title: 'Total Revenue', value: `$${revenue.toLocaleString()}`, color: '#00FA9A' }
+      { title: 'Total Users', value: users.length, color: 'var(--primary)', path: '/manage-users' },
+      { title: 'Professionals', value: pros.length, color: 'var(--accent)', path: '/manage-users' },
+      { title: 'Services List', value: services.length, color: 'var(--success)', path: '/manage-services' },
+      { title: 'Total Bookings', value: bookings.length, color: 'var(--primary-glow)', path: '/manage-bookings' },
+      { title: 'Total Revenue', value: `$${revenue.toLocaleString()}`, color: '#00FA9A', path: '/revenue' }
     ]);
     setRecentUsers(users.slice(-3).reverse());
   }, []);
@@ -158,10 +175,18 @@ const AdminDashboardContent = () => {
           <div 
             key={index} 
             className="stat-card glass" 
-            style={{ borderBottom: `4px solid ${stat.color}` }}
+            style={{ 
+              borderBottom: `4px solid ${stat.color}`, 
+              cursor: 'pointer',
+              transition: 'var(--transition)'
+            }}
+            onClick={() => navigate(stat.path)}
+            onMouseEnter={(e) => e.currentTarget.style.transform = 'translateY(-5px)'}
+            onMouseLeave={(e) => e.currentTarget.style.transform = 'translateY(0)'}
           >
             <h3>{stat.title}</h3>
             <div className="value">{stat.value}</div>
+            <div style={{ fontSize: '0.7rem', color: 'var(--primary)', marginTop: '5px', fontWeight: '800' }}>VIEW DETAILS →</div>
           </div>
         ))}
       </div>
@@ -232,6 +257,20 @@ const ProDashboardContent = () => {
 
   const handleStatusUpdate = (id, newStatus) => {
     mockStorage.updateItem('bookings', id, { status: newStatus });
+    
+    // Create earning record if completed
+    if (newStatus === 'completed') {
+      const booking = mockStorage.getItemById('bookings', id);
+      mockStorage.addItem('earnings', {
+        proId: user?.id,
+        bookingId: id,
+        amount: booking?.amount || booking?.price || '$0.00',
+        date: new Date().toISOString().split('T')[0],
+        status: 'pending',
+        method: 'Platform Transfer'
+      });
+    }
+
     const allBookings = mockStorage.getAll('bookings').filter(b => b.proId === user?.id || b.proName === user?.name);
     setRealJobs(allBookings);
     
@@ -343,21 +382,25 @@ export const ProDashboard = () => (
 
 const SupportDashboardContent = () => {
   const [stats, setStats] = useState([]);
-  const [activities, setActivities] = useState([]);
+  const [recentTickets, setRecentTickets] = useState([]);
+  const [recentFeedback, setRecentFeedback] = useState([]);
 
   useEffect(() => {
     const tickets = mockStorage.getAll('tickets');
+    const feedback = mockStorage.getall ? mockStorage.getAll('feedback') : mockStorage.getAll('feedback'); // Ensuring we use the correct method
     const open = tickets.filter(t => t.status === 'open').length;
     const inProgress = tickets.filter(t => t.status === 'in-progress').length;
     const resolved = tickets.filter(t => t.status === 'resolved').length;
 
     setStats([
       { title: 'Total Tickets', value: tickets.length, color: 'var(--primary)' },
-      { title: 'Open', value: open, color: 'var(--error)' },
-      { title: 'In Progress', value: inProgress, color: 'var(--accent)' },
+      { title: 'User Feedback', value: feedback.length, color: '#FFD700' },
+      { title: 'Open Tickets', value: open, color: 'var(--error)' },
       { title: 'Resolved', value: resolved, color: 'var(--success)' }
     ]);
-    setActivities(tickets.slice(-3).reverse());
+    
+    setRecentTickets(tickets.slice(-5).reverse());
+    setRecentFeedback(feedback.slice(-5).reverse());
   }, []);
 
   return (
@@ -376,15 +419,15 @@ const SupportDashboardContent = () => {
         ))}
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '1.5fr 1fr', gap: '30px' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: '1.5fr 1fr', gap: '30px', marginBottom: '30px' }}>
         <div className="glass" style={{ padding: '30px', borderRadius: '24px' }}>
-          <h3>Recent Activity</h3>
+          <h3>Recent Support Tickets</h3>
           <div style={{ marginTop: '20px', display: 'flex', flexDirection: 'column', gap: '15px' }}>
-            {activities.length > 0 ? activities.map((act, i) => (
+            {recentTickets.length > 0 ? recentTickets.map((act, i) => (
               <div key={i} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '10px 0', borderBottom: '1px solid rgba(255, 255, 255, 0.05)' }}>
                 <div>
-                  <div style={{ fontWeight: '700' }}>{act?.user || 'System Activity'}</div>
-                  <div style={{ fontSize: '0.8rem', color: 'var(--text-dim)' }}>{act?.issue || act?.category || 'Notification'}</div>
+                  <div style={{ fontWeight: '700' }}>{act?.userName || act?.user || 'User'}</div>
+                  <div style={{ fontSize: '0.8rem', color: 'var(--text-dim)' }}>{act?.issue || act?.category}</div>
                 </div>
                 <div style={{ textAlign: 'right' }}>
                   <div style={{ fontSize: '0.7rem', color: 'var(--text-dim)' }}>Latest Update</div>
@@ -392,17 +435,43 @@ const SupportDashboardContent = () => {
                 </div>
               </div>
             )) : (
-              <div style={{ textAlign: 'center', padding: '20px', color: 'var(--text-dim)' }}>No recent activity.</div>
+              <div style={{ textAlign: 'center', padding: '20px', color: 'var(--text-dim)' }}>No recent tickets.</div>
             )}
           </div>
         </div>
 
         <div className="glass" style={{ padding: '30px', borderRadius: '24px' }}>
-          <h3>Performance Insights</h3>
-          <p style={{ color: 'var(--text-dim)', marginTop: '10px', fontSize: '0.9rem' }}>
-            Average response time is currently <strong>14 minutes</strong>, which is 15% better than last week's average. Keep it up!
-          </p>
-          <div style={{ marginTop: '20px', height: '100px', display: 'flex', alignItems: 'flex-end', gap: '5px' }}>
+          <h3>Customer Feedback</h3>
+          <div style={{ marginTop: '20px', display: 'flex', flexDirection: 'column', gap: '15px' }}>
+            {recentFeedback.length > 0 ? recentFeedback.map((f, i) => (
+              <div key={i} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '10px 0', borderBottom: '1px solid rgba(255, 255, 255, 0.05)' }}>
+                <div style={{ flex: 1 }}>
+                  <div style={{ fontWeight: '700' }}>{f.userName}</div>
+                  <div style={{ fontSize: '0.8rem', color: 'var(--text-dim)', fontStyle: 'italic' }}>
+                    "{f.comment && f.comment.length > 40 ? f.comment.substring(0, 40) + '...' : f.comment}"
+                  </div>
+                </div>
+                <div style={{ textAlign: 'right', minWidth: '60px' }}>
+                   <div style={{ color: '#FFD700', fontSize: '0.9rem', fontWeight: '800' }}>{'★'.repeat(f.rating)}</div>
+                   <div style={{ fontSize: '0.6rem', color: 'var(--text-dim)' }}>RECEIVED</div>
+                </div>
+              </div>
+            )) : (
+              <div style={{ textAlign: 'center', padding: '20px', color: 'var(--text-dim)' }}>No feedback yet.</div>
+            )}
+          </div>
+        </div>
+      </div>
+
+      <div className="glass" style={{ padding: '30px', borderRadius: '24px' }}>
+        <h3>Support Performance Insights</h3>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '30px', marginTop: '10px' }}>
+          <div>
+            <p style={{ color: 'var(--text-dim)', fontSize: '0.9rem' }}>
+              Average response time is currently <strong>14 minutes</strong>, which is 15% better than last week's average. Keep it up!
+            </p>
+          </div>
+          <div style={{ height: '60px', display: 'flex', alignItems: 'flex-end', gap: '5px' }}>
             {[40, 60, 30, 80, 50, 70, 90].map((h, i) => (
               <div key={i} style={{ flex: 1, height: `${h}%`, background: 'var(--primary-glow)', borderRadius: '4px 4px 0 0' }}></div>
             ))}

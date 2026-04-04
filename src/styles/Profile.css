@@ -1,7 +1,8 @@
 .profile-page-container {
   padding: 40px;
-  max-width: 1200px;
+  max-width: 1100px;
   margin: 0 auto;
+  animation: fadeIn 0.4s ease-out;
 }
 
 .profile-section-header {
@@ -9,33 +10,33 @@
 }
 
 .profile-section-header h2 {
-  font-size: 2rem;
+  font-size: 1.8rem;
   font-weight: 800;
   color: var(--text-main);
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .profile-section-header p {
   color: var(--text-dim);
-  font-size: 1.1rem;
+  font-size: 1rem;
 }
 
 .profile-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
   gap: 30px;
 }
 
 .profile-card {
-  background: var(--bg-card);
-  border: var(--border);
-  border-radius: 24px;
-  padding: 35px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 30px;
   box-shadow: var(--shadow);
 }
 
 .profile-card h3 {
-  font-size: 1.3rem;
+  font-size: 1.2rem;
   font-weight: 700;
   margin-bottom: 25px;
   color: var(--text-main);
@@ -66,40 +67,40 @@
 .form-group label {
   font-size: 0.9rem;
   font-weight: 600;
-  color: var(--text-dim);
+  color: var(--text-main);
 }
 
 .form-group input, 
 .form-group textarea, 
 .form-group select {
-  padding: 14px 18px;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 12px;
-  font-size: 1rem;
-  color: var(--text-main);
+  padding: 12px 16px;
+  background: white;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  color: #111827;
   transition: var(--transition);
 }
 
 .form-group input:focus, 
-.form-group textarea:focus {
+.form-group textarea:focus, 
+.form-group select:focus {
   outline: none;
   border-color: var(--primary);
-  background: rgba(255, 255, 255, 0.08);
   box-shadow: 0 0 0 4px var(--primary-glow);
 }
 
-/* Ensure date picker icon is visible in dark theme */
+/* Ensure date picker icons are visible */
 input[type="date"]::-webkit-calendar-picker-indicator,
 input[type="time"]::-webkit-calendar-picker-indicator {
-  filter: invert(1);
   cursor: pointer;
+  opacity: 0.6;
 }
 
 /* Pro Profile Specific */
 .pro-profile-layout {
   display: grid;
-  grid-template-columns: 300px 1fr;
+  grid-template-columns: 320px 1fr;
   gap: 40px;
 }
 
@@ -111,12 +112,13 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 }
 
 .pro-avatar-wrapper {
-  width: 200px;
-  height: 200px;
-  border-radius: 50%;
+  width: 220px;
+  height: 220px;
+  border-radius: 12px;
   overflow: hidden;
-  border: 6px solid var(--bg-card);
-  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+  border: 1px solid #e2e8f0;
+  box-shadow: var(--shadow-lg);
+  background: #f8fafc;
 }
 
 .pro-avatar-wrapper img {
